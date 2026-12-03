@@ -1,0 +1,2668 @@
+[
+  {
+    "name": "add-dependency",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/task/{task_id}/dependency",
+    "summary": "Add Dependency",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "add-guest-to-folder",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/folder/{folder_id}/guest/{guest_id}",
+    "summary": "Add Guest To Folder",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_shared"
+      }
+    ],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "add-guest-to-list",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/list/{list_id}/guest/{guest_id}",
+    "summary": "Add Guest To List",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_shared"
+      }
+    ],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "add-guest-to-task",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/task/{task_id}/guest/{guest_id}",
+    "summary": "Add Guest To Task",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_shared"
+      },
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "add-tag-to-task",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/task/{task_id}/tag/{tag_name}",
+    "summary": "Add Tag To Task",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ]
+  },
+  {
+    "name": "add-task-link",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/task/{task_id}/link/{links_to}",
+    "summary": "Add Task Link",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ]
+  },
+  {
+    "name": "add-task-to-list",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/list/{list_id}/task/{task_id}",
+    "summary": "Add Task To List",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "addtagsfromtimeentries",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/team/{workspace_id}/time_entries/tags",
+    "summary": "Add tags from time entries",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "changetagnamesfromtimeentries",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/team/{workspace_id}/time_entries/tags",
+    "summary": "Change tag names from time entries",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-chat-channel",
+    "version": "v3",
+    "method": "POST",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/channels",
+    "summary": "Create a Channel",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-chat-message",
+    "version": "v3",
+    "method": "POST",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/channels/{channel_id}/messages",
+    "summary": "Send a message",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-chat-reaction",
+    "version": "v3",
+    "method": "POST",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}/reactions",
+    "summary": "Create a message reaction",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-chat-view-comment",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/view/{view_id}/comment",
+    "summary": "Create Chat View Comment",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-checklist",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/task/{task_id}/checklist",
+    "summary": "Create Checklist",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-checklist-item",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/checklist/{checklist_id}/checklist_item",
+    "summary": "Create Checklist Item",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-direct-message-chat-channel",
+    "version": "v3",
+    "method": "POST",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/channels/direct_message",
+    "summary": "Create a Direct Message",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-doc-public",
+    "version": "v3",
+    "method": "POST",
+    "path": "/api/v3/workspaces/{workspace_id}/docs",
+    "summary": "Create a Doc",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-folder",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/space/{space_id}/folder",
+    "summary": "Create Folder",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-folder-from-template",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/space/{space_id}/folder_template/{template_id}",
+    "summary": "Create Folder from template",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-folder-list-from-template",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/folder/{folder_id}/list_template/{template_id}",
+    "summary": "Create List From Template in Folder",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-folder-view",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/folder/{folder_id}/view",
+    "summary": "Create Folder View",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-folderless-list",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/space/{space_id}/list",
+    "summary": "Create Folderless List",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-goal",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/team/{team_id}/goal",
+    "summary": "Create Goal",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-key-result",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/goal/{goal_id}/key_result",
+    "summary": "Create Key Result",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-list",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/folder/{folder_id}/list",
+    "summary": "Create List",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-list-comment",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/list/{list_id}/comment",
+    "summary": "Create List Comment",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-list-view",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/list/{list_id}/view",
+    "summary": "Create List View",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-location-chat-channel",
+    "version": "v3",
+    "method": "POST",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/channels/location",
+    "summary": "Create a Channel on a Space, Folder, or List",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-page-public",
+    "version": "v3",
+    "method": "POST",
+    "path": "/api/v3/workspaces/{workspace_id}/docs/{doc_id}/pages",
+    "summary": "Create a Page",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-reply-message",
+    "version": "v3",
+    "method": "POST",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}/replies",
+    "summary": "Create a reply message",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-space",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/team/{team_id}/space",
+    "summary": "Create Space",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-space-list-from-template",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/space/{space_id}/list_template/{template_id}",
+    "summary": "Create List From Template in Space",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-space-tag",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/space/{space_id}/tag",
+    "summary": "Create Space Tag",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-space-view",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/space/{space_id}/view",
+    "summary": "Create Space View",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-task",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/list/{list_id}/task",
+    "summary": "Create Task",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-task-attachment",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/task/{task_id}/attachment",
+    "summary": "Create Task Attachment",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "body": {
+      "required": true,
+      "formats": [
+        "multipart/form-data"
+      ]
+    }
+  },
+  {
+    "name": "create-task-comment",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/task/{task_id}/comment",
+    "summary": "Create Task Comment",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-task-from-template",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/list/{list_id}/taskTemplate/{template_id}",
+    "summary": "Create Task From Template",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-team-view",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/team/{team_id}/view",
+    "summary": "Create Workspace (Everything level) View",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-threaded-comment",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/comment/{comment_id}/reply",
+    "summary": "Create Threaded Comment",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-user-group",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/team/{team_id}/group",
+    "summary": "Create Group",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "create-webhook",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/team/{team_id}/webhook",
+    "summary": "Create Webhook",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "createatimeentry",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/team/{workspace_id}/time_entries",
+    "summary": "Create a time entry",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "delete-chat-channel",
+    "version": "v3",
+    "method": "DELETE",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/channels/{channel_id}",
+    "summary": "Delete a Channel",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "delete-chat-message",
+    "version": "v3",
+    "method": "DELETE",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}",
+    "summary": "Delete a message",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "delete-chat-reaction",
+    "version": "v3",
+    "method": "DELETE",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}/reactions/{reaction}",
+    "summary": "Delete a message reaction",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "delete-checklist",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/checklist/{checklist_id}",
+    "summary": "Delete Checklist",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "delete-checklist-item",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/checklist/{checklist_id}/checklist_item/{checklist_item_id}",
+    "summary": "Delete Checklist Item",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "delete-comment",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/comment/{comment_id}",
+    "summary": "Delete Comment",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "delete-dependency",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/task/{task_id}/dependency",
+    "summary": "Delete Dependency",
+    "auth": true,
+    "query": [
+      {
+        "name": "depends_on",
+        "required": true
+      },
+      {
+        "name": "dependency_of",
+        "required": true
+      },
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ]
+  },
+  {
+    "name": "delete-folder",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/folder/{folder_id}",
+    "summary": "Delete Folder",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "delete-goal",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/goal/{goal_id}",
+    "summary": "Delete Goal",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "delete-key-result",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/key_result/{key_result_id}",
+    "summary": "Delete Key Result",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "delete-list",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/list/{list_id}",
+    "summary": "Delete List",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "delete-space",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/space/{space_id}",
+    "summary": "Delete Space",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "delete-space-tag",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/space/{space_id}/tag/{tag_name}",
+    "summary": "Delete Space Tag",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "delete-task",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/task/{task_id}",
+    "summary": "Delete Task",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ]
+  },
+  {
+    "name": "delete-task-link",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/task/{task_id}/link/{links_to}",
+    "summary": "Delete Task Link",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ]
+  },
+  {
+    "name": "delete-team",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/group/{group_id}",
+    "summary": "Delete Group",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "delete-view",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/view/{view_id}",
+    "summary": "Delete View",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "delete-webhook",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/webhook/{webhook_id}",
+    "summary": "Delete Webhook",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "deleteatime-entry",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/team/{workspace_id}/time_entries/{timer_id}",
+    "summary": "Delete a time Entry",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "deletetimetracked",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/task/{task_id}/time/{interval_id}",
+    "summary": "Delete time tracked",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ]
+  },
+  {
+    "name": "edit-checklist",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/checklist/{checklist_id}",
+    "summary": "Edit Checklist",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "edit-checklist-item",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/checklist/{checklist_id}/checklist_item/{checklist_item_id}",
+    "summary": "Edit Checklist Item",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "edit-guest-on-workspace",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/team/{team_id}/guest/{guest_id}",
+    "summary": "Edit Guest On Workspace",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": false,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "edit-key-result",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/key_result/{key_result_id}",
+    "summary": "Edit Key Result",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "edit-page-public",
+    "version": "v3",
+    "method": "PUT",
+    "path": "/api/v3/workspaces/{workspace_id}/docs/{doc_id}/pages/{page_id}",
+    "summary": "Edit a Page",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "edit-space-tag",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/space/{space_id}/tag/{tag_name}",
+    "summary": "Edit Space Tag",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "edit-user-on-workspace",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/team/{team_id}/user/{user_id}",
+    "summary": "Edit User On Workspace",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "edittimetracked",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/task/{task_id}/time/{interval_id}",
+    "summary": "Edit time tracked",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "get-access-token",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/oauth/token",
+    "summary": "Get Access Token",
+    "auth": false,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json",
+        "application/x-www-form-urlencoded"
+      ]
+    }
+  },
+  {
+    "name": "get-accessible-custom-fields",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/list/{list_id}/field",
+    "summary": "Get List Custom Fields",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_applied_objects"
+      }
+    ]
+  },
+  {
+    "name": "get-authorized-teams",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team",
+    "summary": "Get Authorized Workspaces",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-authorized-user",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/user",
+    "summary": "Get Authorized User",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-bulk-tasks-timein-status",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/task/bulk_time_in_status/task_ids",
+    "summary": "Get Bulk Tasks' Time in Status",
+    "auth": true,
+    "query": [
+      {
+        "name": "task_ids",
+        "required": true
+      },
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ]
+  },
+  {
+    "name": "get-chat-channel",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/channels/{channel_id}",
+    "summary": "Retrieve a Channel",
+    "auth": true,
+    "query": [
+      {
+        "name": "description_format"
+      }
+    ]
+  },
+  {
+    "name": "get-chat-channel-followers",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/channels/{channel_id}/followers",
+    "summary": "Retrieve Channel followers",
+    "auth": true,
+    "query": [
+      {
+        "name": "cursor"
+      },
+      {
+        "name": "limit"
+      }
+    ]
+  },
+  {
+    "name": "get-chat-channel-members",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/channels/{channel_id}/members",
+    "summary": "Retrieve Channel members",
+    "auth": true,
+    "query": [
+      {
+        "name": "cursor"
+      },
+      {
+        "name": "limit"
+      }
+    ]
+  },
+  {
+    "name": "get-chat-channels",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/channels",
+    "summary": "Retrieve Channels",
+    "auth": true,
+    "query": [
+      {
+        "name": "description_format"
+      },
+      {
+        "name": "cursor"
+      },
+      {
+        "name": "limit"
+      },
+      {
+        "name": "is_follower"
+      },
+      {
+        "name": "include_closed"
+      },
+      {
+        "name": "with_message_since"
+      },
+      {
+        "name": "channel_types"
+      }
+    ]
+  },
+  {
+    "name": "get-chat-message-reactions",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}/reactions",
+    "summary": "Retrieve message reactions",
+    "auth": true,
+    "query": [
+      {
+        "name": "cursor"
+      },
+      {
+        "name": "limit"
+      }
+    ]
+  },
+  {
+    "name": "get-chat-message-replies",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}/replies",
+    "summary": "Retrieve message replies",
+    "auth": true,
+    "query": [
+      {
+        "name": "cursor"
+      },
+      {
+        "name": "limit"
+      },
+      {
+        "name": "content_format"
+      }
+    ]
+  },
+  {
+    "name": "get-chat-message-tagged-users",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}/tagged_users",
+    "summary": "Retrieve message tagged users",
+    "auth": true,
+    "query": [
+      {
+        "name": "cursor"
+      },
+      {
+        "name": "limit"
+      }
+    ]
+  },
+  {
+    "name": "get-chat-messages",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/channels/{channel_id}/messages",
+    "summary": "Retrieve Channel messages",
+    "auth": true,
+    "query": [
+      {
+        "name": "cursor"
+      },
+      {
+        "name": "limit"
+      },
+      {
+        "name": "content_format"
+      }
+    ]
+  },
+  {
+    "name": "get-chat-view-comments",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/view/{view_id}/comment",
+    "summary": "Get Chat View Comments",
+    "auth": true,
+    "query": [
+      {
+        "name": "start"
+      },
+      {
+        "name": "start_id"
+      }
+    ]
+  },
+  {
+    "name": "get-custom-items",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/custom_item",
+    "summary": "Get Custom Task Types",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-custom-roles",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/customroles",
+    "summary": "Get Custom Roles",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_members"
+      }
+    ]
+  },
+  {
+    "name": "get-doc-page-listing-public",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/docs/{doc_id}/page_listing",
+    "summary": "Fetch PageListing for a Doc",
+    "auth": true,
+    "query": [
+      {
+        "name": "max_page_depth"
+      }
+    ]
+  },
+  {
+    "name": "get-doc-pages-public",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/docs/{doc_id}/pages",
+    "summary": "Fetch Pages belonging to a Doc",
+    "auth": true,
+    "query": [
+      {
+        "name": "max_page_depth"
+      },
+      {
+        "name": "content_format"
+      }
+    ]
+  },
+  {
+    "name": "get-doc-public",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/docs/{doc_id}",
+    "summary": "Fetch a Doc",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-filtered-team-tasks",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_Id}/task",
+    "summary": "Get Filtered Team Tasks",
+    "auth": true,
+    "query": [
+      {
+        "name": "page"
+      },
+      {
+        "name": "order_by"
+      },
+      {
+        "name": "reverse"
+      },
+      {
+        "name": "subtasks"
+      },
+      {
+        "name": "space_ids[]",
+        "array": true
+      },
+      {
+        "name": "project_ids[]",
+        "array": true
+      },
+      {
+        "name": "list_ids[]",
+        "array": true
+      },
+      {
+        "name": "statuses[]",
+        "array": true
+      },
+      {
+        "name": "include_closed"
+      },
+      {
+        "name": "assignees[]",
+        "array": true
+      },
+      {
+        "name": "tags[]",
+        "array": true
+      },
+      {
+        "name": "due_date_gt"
+      },
+      {
+        "name": "due_date_lt"
+      },
+      {
+        "name": "date_created_gt"
+      },
+      {
+        "name": "date_created_lt"
+      },
+      {
+        "name": "date_updated_gt"
+      },
+      {
+        "name": "date_updated_lt"
+      },
+      {
+        "name": "date_done_gt"
+      },
+      {
+        "name": "date_done_lt"
+      },
+      {
+        "name": "custom_fields",
+        "array": true
+      },
+      {
+        "name": "parent"
+      },
+      {
+        "name": "include_markdown_description"
+      },
+      {
+        "name": "custom_items[]",
+        "array": true
+      }
+    ]
+  },
+  {
+    "name": "get-folder",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/folder/{folder_id}",
+    "summary": "Get Folder",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_subfolders"
+      }
+    ]
+  },
+  {
+    "name": "get-folder-available-fields",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/folder/{folder_id}/field",
+    "summary": "Get Folder Custom Fields",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_applied_objects"
+      }
+    ]
+  },
+  {
+    "name": "get-folder-templates",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/folder_template",
+    "summary": "Get Folder Templates",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-folder-views",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/folder/{folder_id}/view",
+    "summary": "Get Folder Views",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-folderless-lists",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/space/{space_id}/list",
+    "summary": "Get Folderless Lists",
+    "auth": true,
+    "query": [
+      {
+        "name": "archived"
+      }
+    ]
+  },
+  {
+    "name": "get-folders",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/space/{space_id}/folder",
+    "summary": "Get Folders",
+    "auth": true,
+    "query": [
+      {
+        "name": "archived"
+      }
+    ]
+  },
+  {
+    "name": "get-goal",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/goal/{goal_id}",
+    "summary": "Get Goal",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-goals",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/goal",
+    "summary": "Get Goals",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_completed"
+      }
+    ]
+  },
+  {
+    "name": "get-guest",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/guest/{guest_id}",
+    "summary": "Get Guest",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-list",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/list/{list_id}",
+    "summary": "Get List",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-list-comments",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/list/{list_id}/comment",
+    "summary": "Get List Comments",
+    "auth": true,
+    "query": [
+      {
+        "name": "start"
+      },
+      {
+        "name": "start_id"
+      }
+    ]
+  },
+  {
+    "name": "get-list-members",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/list/{list_id}/member",
+    "summary": "Get List Members",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-list-templates",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/list_template",
+    "summary": "Get List Templates",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-list-views",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/list/{list_id}/view",
+    "summary": "Get List Views",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-lists",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/folder/{folder_id}/list",
+    "summary": "Get Lists",
+    "auth": true,
+    "query": [
+      {
+        "name": "archived"
+      }
+    ]
+  },
+  {
+    "name": "get-page-public",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/docs/{doc_id}/pages/{page_id}",
+    "summary": "Get page",
+    "auth": true,
+    "query": [
+      {
+        "name": "content_format"
+      }
+    ]
+  },
+  {
+    "name": "get-parent-entity-attachments",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/{entity_type}/{entity_id}/attachments",
+    "summary": "Get Attachments",
+    "auth": true,
+    "query": [
+      {
+        "name": "cursor"
+      },
+      {
+        "name": "limit"
+      }
+    ]
+  },
+  {
+    "name": "get-space",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/space/{space_id}",
+    "summary": "Get Space",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-space-available-fields",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/space/{space_id}/field",
+    "summary": "Get Space Custom Fields",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_applied_objects"
+      }
+    ]
+  },
+  {
+    "name": "get-space-tags",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/space/{space_id}/tag",
+    "summary": "Get Space Tags",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-space-views",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/space/{space_id}/view",
+    "summary": "Get Space Views",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-spaces",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/space",
+    "summary": "Get Spaces",
+    "auth": true,
+    "query": [
+      {
+        "name": "archived"
+      }
+    ]
+  },
+  {
+    "name": "get-subtypes",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/comments/types/{comment_type}/subtypes",
+    "summary": "Get Post Subtype IDs",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-task",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/task/{task_id}",
+    "summary": "Get Task",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      },
+      {
+        "name": "include_subtasks"
+      },
+      {
+        "name": "include_markdown_description"
+      },
+      {
+        "name": "custom_fields",
+        "array": true
+      }
+    ]
+  },
+  {
+    "name": "get-task-comments",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/task/{task_id}/comment",
+    "summary": "Get Task Comments",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      },
+      {
+        "name": "start"
+      },
+      {
+        "name": "start_id"
+      }
+    ]
+  },
+  {
+    "name": "get-task-members",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/task/{task_id}/member",
+    "summary": "Get Task Members",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-task-s-timein-status",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/task/{task_id}/time_in_status",
+    "summary": "Get Task's Time in Status",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ]
+  },
+  {
+    "name": "get-task-templates",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/taskTemplate",
+    "summary": "Get Task Templates",
+    "auth": true,
+    "query": [
+      {
+        "name": "page",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "get-tasks",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/list/{list_id}/task",
+    "summary": "Get Tasks",
+    "auth": true,
+    "query": [
+      {
+        "name": "archived"
+      },
+      {
+        "name": "include_markdown_description"
+      },
+      {
+        "name": "page"
+      },
+      {
+        "name": "order_by"
+      },
+      {
+        "name": "reverse"
+      },
+      {
+        "name": "subtasks"
+      },
+      {
+        "name": "statuses",
+        "array": true
+      },
+      {
+        "name": "include_closed"
+      },
+      {
+        "name": "include_timl"
+      },
+      {
+        "name": "assignees",
+        "array": true
+      },
+      {
+        "name": "watchers",
+        "array": true
+      },
+      {
+        "name": "tags",
+        "array": true
+      },
+      {
+        "name": "due_date_gt"
+      },
+      {
+        "name": "due_date_lt"
+      },
+      {
+        "name": "date_created_gt"
+      },
+      {
+        "name": "date_created_lt"
+      },
+      {
+        "name": "date_updated_gt"
+      },
+      {
+        "name": "date_updated_lt"
+      },
+      {
+        "name": "date_done_gt"
+      },
+      {
+        "name": "date_done_lt"
+      },
+      {
+        "name": "custom_fields",
+        "array": true
+      },
+      {
+        "name": "custom_field",
+        "array": true
+      },
+      {
+        "name": "custom_items",
+        "array": true
+      }
+    ]
+  },
+  {
+    "name": "get-team-available-fields",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/field",
+    "summary": "Get Workspace Custom Fields",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_applied_objects"
+      }
+    ]
+  },
+  {
+    "name": "get-team-views",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/view",
+    "summary": "Get Workspace (Everything level) Views",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-teams1",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/group",
+    "summary": "Get Groups",
+    "auth": true,
+    "query": [
+      {
+        "name": "team_id",
+        "required": true
+      },
+      {
+        "name": "group_ids",
+        "array": true
+      }
+    ]
+  },
+  {
+    "name": "get-threaded-comments",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/comment/{comment_id}/reply",
+    "summary": "Get Threaded Comments",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-user",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/user/{user_id}",
+    "summary": "Get User",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_shared"
+      }
+    ]
+  },
+  {
+    "name": "get-view",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/view/{view_id}",
+    "summary": "Get View",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-view-tasks",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/view/{view_id}/task",
+    "summary": "Get View Tasks",
+    "auth": true,
+    "query": [
+      {
+        "name": "page",
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "get-webhooks",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/webhook",
+    "summary": "Get Webhooks",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-workspaceplan",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/plan",
+    "summary": "Get Workspace Plan",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "get-workspaceseats",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/seats",
+    "summary": "Get Workspace seats",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "getalltagsfromtimeentries",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{workspace_id}/time_entries/tags",
+    "summary": "Get all tags from time entries",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "getrunningtimeentry",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{workspace_id}/time_entries/current",
+    "summary": "Get running time entry",
+    "auth": true,
+    "query": [
+      {
+        "name": "assignee"
+      }
+    ]
+  },
+  {
+    "name": "getsingulartimeentry",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{workspace_id}/time_entries/{timer_id}",
+    "summary": "Get singular time entry",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_task_tags"
+      },
+      {
+        "name": "include_location_names"
+      },
+      {
+        "name": "include_approval_history"
+      },
+      {
+        "name": "include_approval_details"
+      }
+    ]
+  },
+  {
+    "name": "gettimeentrieswithinadaterange",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{workspace_id}/time_entries",
+    "summary": "Get time entries within a date range",
+    "auth": true,
+    "query": [
+      {
+        "name": "start_date"
+      },
+      {
+        "name": "end_date"
+      },
+      {
+        "name": "assignee"
+      },
+      {
+        "name": "include_task_tags"
+      },
+      {
+        "name": "include_location_names"
+      },
+      {
+        "name": "include_approval_history"
+      },
+      {
+        "name": "include_approval_details"
+      },
+      {
+        "name": "space_id"
+      },
+      {
+        "name": "folder_id"
+      },
+      {
+        "name": "list_id"
+      },
+      {
+        "name": "task_id"
+      },
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      },
+      {
+        "name": "is_billable"
+      }
+    ]
+  },
+  {
+    "name": "gettimeentryhistory",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{workspace_id}/time_entries/{timer_id}/history",
+    "summary": "Get time entry history",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "gettrackedtime",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/task/{task_id}/time",
+    "summary": "Get tracked time",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ]
+  },
+  {
+    "name": "invite-guest-to-workspace",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/team/{team_id}/guest",
+    "summary": "Invite Guest To Workspace",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "invite-user-to-workspace",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/team/{team_id}/user",
+    "summary": "Invite User To Workspace",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "merge-tasks",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/task/{task_id}/merge",
+    "summary": "Merge Tasks",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "move-folder",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/folder/{folder_id}/position",
+    "summary": "Move Folder",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "move-task",
+    "version": "v3",
+    "method": "PUT",
+    "path": "/api/v3/workspaces/{workspace_id}/tasks/{task_id}/home_list/{list_id}",
+    "summary": "Move a task to a new List",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "patch-chat-message",
+    "version": "v3",
+    "method": "PATCH",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}",
+    "summary": "Update a message",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "post-entity-attachment",
+    "version": "v3",
+    "method": "POST",
+    "path": "/api/v3/workspaces/{workspace_id}/{entity_type}/{entity_id}/attachments",
+    "summary": "Create an Attachment",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "multipart/form-data"
+      ]
+    }
+  },
+  {
+    "name": "public-patch-acl",
+    "version": "v3",
+    "method": "PATCH",
+    "path": "/api/v3/workspaces/{workspace_id}/{object_type}/{object_id}/acls",
+    "summary": "Update privacy and access of an object or location",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "query-audit-log",
+    "version": "v3",
+    "method": "POST",
+    "path": "/api/v3/workspaces/{workspace_id}/auditlogs",
+    "summary": "Create Workspace-level audit logs",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "remove-custom-field-value",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/task/{task_id}/field/{field_id}",
+    "summary": "Remove Custom Field Value",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ]
+  },
+  {
+    "name": "remove-guest-from-folder",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/folder/{folder_id}/guest/{guest_id}",
+    "summary": "Remove Guest From Folder",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_shared"
+      }
+    ]
+  },
+  {
+    "name": "remove-guest-from-list",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/list/{list_id}/guest/{guest_id}",
+    "summary": "Remove Guest From List",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_shared"
+      }
+    ]
+  },
+  {
+    "name": "remove-guest-from-task",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/task/{task_id}/guest/{guest_id}",
+    "summary": "Remove Guest From Task",
+    "auth": true,
+    "query": [
+      {
+        "name": "include_shared"
+      },
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ]
+  },
+  {
+    "name": "remove-guest-from-workspace",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/team/{team_id}/guest/{guest_id}",
+    "summary": "Remove Guest From Workspace",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "remove-tag-from-task",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/task/{task_id}/tag/{tag_name}",
+    "summary": "Remove Tag From Task",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ]
+  },
+  {
+    "name": "remove-task-from-list",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/list/{list_id}/task/{task_id}",
+    "summary": "Remove Task From List",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "remove-user-from-workspace",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/team/{team_id}/user/{user_id}",
+    "summary": "Remove User From Workspace",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "removetagsfromtimeentries",
+    "version": "v2",
+    "method": "DELETE",
+    "path": "/api/v2/team/{workspace_id}/time_entries/tags",
+    "summary": "Remove tags from time entries",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "replace-time-estimates-by-user",
+    "version": "v3",
+    "method": "PUT",
+    "path": "/api/v3/workspaces/{workspace_id}/tasks/{task_id}/time_estimates_by_user",
+    "summary": "Replace task time estimates",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "search-docs-public",
+    "version": "v3",
+    "method": "GET",
+    "path": "/api/v3/workspaces/{workspace_id}/docs",
+    "summary": "Search for Docs",
+    "auth": true,
+    "query": [
+      {
+        "name": "id"
+      },
+      {
+        "name": "creator"
+      },
+      {
+        "name": "deleted"
+      },
+      {
+        "name": "archived"
+      },
+      {
+        "name": "parent_id"
+      },
+      {
+        "name": "parent_type"
+      },
+      {
+        "name": "limit"
+      },
+      {
+        "name": "cursor"
+      },
+      {
+        "name": "next_cursor"
+      }
+    ]
+  },
+  {
+    "name": "set-custom-field-value",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/task/{task_id}/field/{field_id}",
+    "summary": "Set Custom Field Value",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "shared-hierarchy",
+    "version": "v2",
+    "method": "GET",
+    "path": "/api/v2/team/{team_id}/shared",
+    "summary": "Shared Hierarchy",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "startatime-entry",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/team/{workspace_id}/time_entries/start",
+    "summary": "Start a time Entry",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "stopatime-entry",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/team/{workspace_id}/time_entries/stop",
+    "summary": "Stop a time Entry",
+    "auth": true,
+    "query": []
+  },
+  {
+    "name": "tracktime",
+    "version": "v2",
+    "method": "POST",
+    "path": "/api/v2/task/{task_id}/time",
+    "summary": "Track time",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "update-chat-channel",
+    "version": "v3",
+    "method": "PATCH",
+    "path": "/api/v3/workspaces/{workspace_id}/chat/channels/{channel_id}",
+    "summary": "Update a Channel",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "update-comment",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/comment/{comment_id}",
+    "summary": "Update Comment",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "update-folder",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/folder/{folder_id}",
+    "summary": "Update Folder",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "update-goal",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/goal/{goal_id}",
+    "summary": "Update Goal",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "update-list",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/list/{list_id}",
+    "summary": "Update List",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "update-space",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/space/{space_id}",
+    "summary": "Update Space",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "update-task",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/task/{task_id}",
+    "summary": "Update Task",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "update-team",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/group/{group_id}",
+    "summary": "Update Group",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "update-time-estimates-by-user",
+    "version": "v3",
+    "method": "PATCH",
+    "path": "/api/v3/workspaces/{workspace_id}/tasks/{task_id}/time_estimates_by_user",
+    "summary": "Update task time estimates by user",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "update-view",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/view/{view_id}",
+    "summary": "Update View",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "update-webhook",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/webhook/{webhook_id}",
+    "summary": "Update Webhook",
+    "auth": true,
+    "query": [],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  },
+  {
+    "name": "updateatime-entry",
+    "version": "v2",
+    "method": "PUT",
+    "path": "/api/v2/team/{workspace_id}/time_entries/{timer_id}",
+    "summary": "Update a time Entry",
+    "auth": true,
+    "query": [
+      {
+        "name": "custom_task_ids"
+      },
+      {
+        "name": "team_id"
+      }
+    ],
+    "body": {
+      "required": true,
+      "formats": [
+        "application/json"
+      ]
+    }
+  }
+]
