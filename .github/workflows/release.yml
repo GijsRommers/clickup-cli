@@ -3,6 +3,11 @@ name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag to build
+        required: true
 
 permissions:
   contents: write
@@ -11,9 +16,12 @@ jobs:
   release:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
+          ref: ${{ env.RELEASE_TAG }}
           persist-credentials: false
       - uses: actions/setup-node@v7.2.0
         with:
@@ -23,7 +31,7 @@ jobs:
           bun-version: '1.4.2'
       - name: Test release source
         run: |
-          test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+          test "$RELEASE_TAG" = "v$(node -p 'require("./package.json").version')"
           npm test
       - name: Build and verify binaries
         run: |
@@ -35,11 +43,11 @@ jobs:
               --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile "dist/$asset"
             test -s "dist/$asset"
           done
-          test "$(dist/clickup-linux-x64 --version)" = "clickup ${GITHUB_REF_NAME#v}"
+          test "$(dist/clickup-linux-x64 --version)" = "clickup ${RELEASE_TAG#v}"
           dist/clickup-linux-x64 chat send --help
           cd dist
           sha256sum clickup-* > SHA256SUMS
       - name: Publish binaries and installer
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/clickup-* dist/SHA256SUMS install.sh --verify-tag --generate-notes
+        run: gh release create "$RELEASE_TAG" dist/clickup-* dist/SHA256SUMS install.sh --verify-tag --generate-notes
