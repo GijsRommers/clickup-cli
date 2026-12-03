@@ -1,6 +1,8 @@
 [
   {
     "name": "add-dependency",
+    "resource": "task-relationship",
+    "action": "add-dependency",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/task/{task_id}/dependency",
@@ -8,10 +10,12 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ],
     "body": {
@@ -23,6 +27,8 @@
   },
   {
     "name": "add-guest-to-folder",
+    "resource": "guest",
+    "action": "add-guest-to-folder",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/folder/{folder_id}/guest/{guest_id}",
@@ -30,7 +36,8 @@
     "auth": true,
     "query": [
       {
-        "name": "include_shared"
+        "name": "include_shared",
+        "type": "boolean"
       }
     ],
     "body": {
@@ -42,6 +49,8 @@
   },
   {
     "name": "add-guest-to-list",
+    "resource": "guest",
+    "action": "add-guest-to-list",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/list/{list_id}/guest/{guest_id}",
@@ -49,7 +58,8 @@
     "auth": true,
     "query": [
       {
-        "name": "include_shared"
+        "name": "include_shared",
+        "type": "boolean"
       }
     ],
     "body": {
@@ -61,6 +71,8 @@
   },
   {
     "name": "add-guest-to-task",
+    "resource": "guest",
+    "action": "add-guest-to-task",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/task/{task_id}/guest/{guest_id}",
@@ -68,13 +80,16 @@
     "auth": true,
     "query": [
       {
-        "name": "include_shared"
+        "name": "include_shared",
+        "type": "boolean"
       },
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ],
     "body": {
@@ -86,6 +101,8 @@
   },
   {
     "name": "add-tag-to-task",
+    "resource": "tag",
+    "action": "add-tag-to-task",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/task/{task_id}/tag/{tag_name}",
@@ -93,15 +110,19 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ]
   },
   {
     "name": "add-task-link",
+    "resource": "task-relationship",
+    "action": "add-task-link",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/task/{task_id}/link/{links_to}",
@@ -109,15 +130,19 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ]
   },
   {
     "name": "add-task-to-list",
+    "resource": "list",
+    "action": "add-task-to-list",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/list/{list_id}/task/{task_id}",
@@ -127,6 +152,8 @@
   },
   {
     "name": "addtagsfromtimeentries",
+    "resource": "time-tracking",
+    "action": "addtagsfromtimeentries",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/team/{workspace_id}/time_entries/tags",
@@ -142,6 +169,8 @@
   },
   {
     "name": "changetagnamesfromtimeentries",
+    "resource": "time-tracking",
+    "action": "changetagnamesfromtimeentries",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/team/{workspace_id}/time_entries/tags",
@@ -157,6 +186,8 @@
   },
   {
     "name": "create-chat-channel",
+    "resource": "chat",
+    "action": "create-chat-channel",
     "version": "v3",
     "method": "POST",
     "path": "/api/v3/workspaces/{workspace_id}/chat/channels",
@@ -172,6 +203,8 @@
   },
   {
     "name": "create-chat-message",
+    "resource": "chat",
+    "action": "send",
     "version": "v3",
     "method": "POST",
     "path": "/api/v3/workspaces/{workspace_id}/chat/channels/{channel_id}/messages",
@@ -187,6 +220,8 @@
   },
   {
     "name": "create-chat-reaction",
+    "resource": "chat",
+    "action": "create-chat-reaction",
     "version": "v3",
     "method": "POST",
     "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}/reactions",
@@ -202,6 +237,8 @@
   },
   {
     "name": "create-chat-view-comment",
+    "resource": "comment",
+    "action": "create-chat-view-comment",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/view/{view_id}/comment",
@@ -217,6 +254,8 @@
   },
   {
     "name": "create-checklist",
+    "resource": "task-checklist",
+    "action": "create-checklist",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/task/{task_id}/checklist",
@@ -224,10 +263,12 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ],
     "body": {
@@ -239,6 +280,8 @@
   },
   {
     "name": "create-checklist-item",
+    "resource": "task-checklist",
+    "action": "create-checklist-item",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/checklist/{checklist_id}/checklist_item",
@@ -254,6 +297,8 @@
   },
   {
     "name": "create-direct-message-chat-channel",
+    "resource": "chat",
+    "action": "dm",
     "version": "v3",
     "method": "POST",
     "path": "/api/v3/workspaces/{workspace_id}/chat/channels/direct_message",
@@ -269,6 +314,8 @@
   },
   {
     "name": "create-doc-public",
+    "resource": "doc",
+    "action": "create",
     "version": "v3",
     "method": "POST",
     "path": "/api/v3/workspaces/{workspace_id}/docs",
@@ -284,6 +331,8 @@
   },
   {
     "name": "create-folder",
+    "resource": "folder",
+    "action": "create",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/space/{space_id}/folder",
@@ -299,6 +348,8 @@
   },
   {
     "name": "create-folder-from-template",
+    "resource": "folder",
+    "action": "create-folder-from-template",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/space/{space_id}/folder_template/{template_id}",
@@ -314,6 +365,8 @@
   },
   {
     "name": "create-folder-list-from-template",
+    "resource": "list",
+    "action": "create-folder-list-from-template",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/folder/{folder_id}/list_template/{template_id}",
@@ -329,6 +382,8 @@
   },
   {
     "name": "create-folder-view",
+    "resource": "view",
+    "action": "create-folder-view",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/folder/{folder_id}/view",
@@ -344,6 +399,8 @@
   },
   {
     "name": "create-folderless-list",
+    "resource": "list",
+    "action": "create-folderless-list",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/space/{space_id}/list",
@@ -359,6 +416,8 @@
   },
   {
     "name": "create-goal",
+    "resource": "goal",
+    "action": "create",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/team/{team_id}/goal",
@@ -374,6 +433,8 @@
   },
   {
     "name": "create-key-result",
+    "resource": "goal",
+    "action": "create-key-result",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/goal/{goal_id}/key_result",
@@ -389,6 +450,8 @@
   },
   {
     "name": "create-list",
+    "resource": "list",
+    "action": "create",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/folder/{folder_id}/list",
@@ -404,6 +467,8 @@
   },
   {
     "name": "create-list-comment",
+    "resource": "comment",
+    "action": "create-list-comment",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/list/{list_id}/comment",
@@ -419,6 +484,8 @@
   },
   {
     "name": "create-list-view",
+    "resource": "view",
+    "action": "create-list-view",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/list/{list_id}/view",
@@ -434,6 +501,8 @@
   },
   {
     "name": "create-location-chat-channel",
+    "resource": "chat",
+    "action": "create-location-chat-channel",
     "version": "v3",
     "method": "POST",
     "path": "/api/v3/workspaces/{workspace_id}/chat/channels/location",
@@ -449,6 +518,8 @@
   },
   {
     "name": "create-page-public",
+    "resource": "doc",
+    "action": "create-page-public",
     "version": "v3",
     "method": "POST",
     "path": "/api/v3/workspaces/{workspace_id}/docs/{doc_id}/pages",
@@ -464,6 +535,8 @@
   },
   {
     "name": "create-reply-message",
+    "resource": "chat",
+    "action": "reply",
     "version": "v3",
     "method": "POST",
     "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}/replies",
@@ -479,6 +552,8 @@
   },
   {
     "name": "create-space",
+    "resource": "space",
+    "action": "create",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/team/{team_id}/space",
@@ -494,6 +569,8 @@
   },
   {
     "name": "create-space-list-from-template",
+    "resource": "list",
+    "action": "create-space-list-from-template",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/space/{space_id}/list_template/{template_id}",
@@ -509,6 +586,8 @@
   },
   {
     "name": "create-space-tag",
+    "resource": "tag",
+    "action": "create-space-tag",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/space/{space_id}/tag",
@@ -524,6 +603,8 @@
   },
   {
     "name": "create-space-view",
+    "resource": "view",
+    "action": "create-space-view",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/space/{space_id}/view",
@@ -539,6 +620,8 @@
   },
   {
     "name": "create-task",
+    "resource": "task",
+    "action": "create",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/list/{list_id}/task",
@@ -554,6 +637,8 @@
   },
   {
     "name": "create-task-attachment",
+    "resource": "attachment",
+    "action": "create-task-attachment",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/task/{task_id}/attachment",
@@ -561,10 +646,12 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ],
     "body": {
@@ -576,6 +663,8 @@
   },
   {
     "name": "create-task-comment",
+    "resource": "comment",
+    "action": "create-task-comment",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/task/{task_id}/comment",
@@ -583,10 +672,12 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ],
     "body": {
@@ -598,6 +689,8 @@
   },
   {
     "name": "create-task-from-template",
+    "resource": "task",
+    "action": "create-task-from-template",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/list/{list_id}/taskTemplate/{template_id}",
@@ -613,6 +706,8 @@
   },
   {
     "name": "create-team-view",
+    "resource": "view",
+    "action": "create-team-view",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/team/{team_id}/view",
@@ -628,6 +723,8 @@
   },
   {
     "name": "create-threaded-comment",
+    "resource": "comment",
+    "action": "create-threaded-comment",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/comment/{comment_id}/reply",
@@ -643,6 +740,8 @@
   },
   {
     "name": "create-user-group",
+    "resource": "user-group",
+    "action": "create",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/team/{team_id}/group",
@@ -658,6 +757,8 @@
   },
   {
     "name": "create-webhook",
+    "resource": "webhook",
+    "action": "create",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/team/{team_id}/webhook",
@@ -673,6 +774,8 @@
   },
   {
     "name": "createatimeentry",
+    "resource": "time-tracking",
+    "action": "createatimeentry",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/team/{workspace_id}/time_entries",
@@ -680,10 +783,12 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ],
     "body": {
@@ -695,6 +800,8 @@
   },
   {
     "name": "delete-chat-channel",
+    "resource": "chat",
+    "action": "delete-chat-channel",
     "version": "v3",
     "method": "DELETE",
     "path": "/api/v3/workspaces/{workspace_id}/chat/channels/{channel_id}",
@@ -704,6 +811,8 @@
   },
   {
     "name": "delete-chat-message",
+    "resource": "chat",
+    "action": "delete-chat-message",
     "version": "v3",
     "method": "DELETE",
     "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}",
@@ -713,6 +822,8 @@
   },
   {
     "name": "delete-chat-reaction",
+    "resource": "chat",
+    "action": "delete-chat-reaction",
     "version": "v3",
     "method": "DELETE",
     "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}/reactions/{reaction}",
@@ -722,6 +833,8 @@
   },
   {
     "name": "delete-checklist",
+    "resource": "task-checklist",
+    "action": "delete-checklist",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/checklist/{checklist_id}",
@@ -731,6 +844,8 @@
   },
   {
     "name": "delete-checklist-item",
+    "resource": "task-checklist",
+    "action": "delete-checklist-item",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/checklist/{checklist_id}/checklist_item/{checklist_item_id}",
@@ -740,6 +855,8 @@
   },
   {
     "name": "delete-comment",
+    "resource": "comment",
+    "action": "delete",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/comment/{comment_id}",
@@ -749,6 +866,8 @@
   },
   {
     "name": "delete-dependency",
+    "resource": "task-relationship",
+    "action": "delete-dependency",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/task/{task_id}/dependency",
@@ -757,22 +876,28 @@
     "query": [
       {
         "name": "depends_on",
+        "type": "string",
         "required": true
       },
       {
         "name": "dependency_of",
+        "type": "string",
         "required": true
       },
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ]
   },
   {
     "name": "delete-folder",
+    "resource": "folder",
+    "action": "delete",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/folder/{folder_id}",
@@ -782,6 +907,8 @@
   },
   {
     "name": "delete-goal",
+    "resource": "goal",
+    "action": "delete",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/goal/{goal_id}",
@@ -791,6 +918,8 @@
   },
   {
     "name": "delete-key-result",
+    "resource": "goal",
+    "action": "delete-key-result",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/key_result/{key_result_id}",
@@ -800,6 +929,8 @@
   },
   {
     "name": "delete-list",
+    "resource": "list",
+    "action": "delete",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/list/{list_id}",
@@ -809,6 +940,8 @@
   },
   {
     "name": "delete-space",
+    "resource": "space",
+    "action": "delete",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/space/{space_id}",
@@ -818,6 +951,8 @@
   },
   {
     "name": "delete-space-tag",
+    "resource": "tag",
+    "action": "delete-space-tag",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/space/{space_id}/tag/{tag_name}",
@@ -833,6 +968,8 @@
   },
   {
     "name": "delete-task",
+    "resource": "task",
+    "action": "delete",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/task/{task_id}",
@@ -840,15 +977,19 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ]
   },
   {
     "name": "delete-task-link",
+    "resource": "task-relationship",
+    "action": "delete-task-link",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/task/{task_id}/link/{links_to}",
@@ -856,15 +997,19 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ]
   },
   {
     "name": "delete-team",
+    "resource": "user-group",
+    "action": "delete-team",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/group/{group_id}",
@@ -874,6 +1019,8 @@
   },
   {
     "name": "delete-view",
+    "resource": "view",
+    "action": "delete",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/view/{view_id}",
@@ -883,6 +1030,8 @@
   },
   {
     "name": "delete-webhook",
+    "resource": "webhook",
+    "action": "delete",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/webhook/{webhook_id}",
@@ -892,6 +1041,8 @@
   },
   {
     "name": "deleteatime-entry",
+    "resource": "time-tracking",
+    "action": "deleteatime-entry",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/team/{workspace_id}/time_entries/{timer_id}",
@@ -901,6 +1052,8 @@
   },
   {
     "name": "deletetimetracked",
+    "resource": "time-tracking-legacy",
+    "action": "deletetimetracked",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/task/{task_id}/time/{interval_id}",
@@ -908,15 +1061,19 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ]
   },
   {
     "name": "edit-checklist",
+    "resource": "task-checklist",
+    "action": "edit-checklist",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/checklist/{checklist_id}",
@@ -932,6 +1089,8 @@
   },
   {
     "name": "edit-checklist-item",
+    "resource": "task-checklist",
+    "action": "edit-checklist-item",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/checklist/{checklist_id}/checklist_item/{checklist_item_id}",
@@ -947,6 +1106,8 @@
   },
   {
     "name": "edit-guest-on-workspace",
+    "resource": "guest",
+    "action": "edit-guest-on-workspace",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/team/{team_id}/guest/{guest_id}",
@@ -962,6 +1123,8 @@
   },
   {
     "name": "edit-key-result",
+    "resource": "goal",
+    "action": "edit-key-result",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/key_result/{key_result_id}",
@@ -977,6 +1140,8 @@
   },
   {
     "name": "edit-page-public",
+    "resource": "doc",
+    "action": "edit-page-public",
     "version": "v3",
     "method": "PUT",
     "path": "/api/v3/workspaces/{workspace_id}/docs/{doc_id}/pages/{page_id}",
@@ -992,6 +1157,8 @@
   },
   {
     "name": "edit-space-tag",
+    "resource": "tag",
+    "action": "edit-space-tag",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/space/{space_id}/tag/{tag_name}",
@@ -1007,6 +1174,8 @@
   },
   {
     "name": "edit-user-on-workspace",
+    "resource": "user",
+    "action": "edit-user-on-workspace",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/team/{team_id}/user/{user_id}",
@@ -1022,6 +1191,8 @@
   },
   {
     "name": "edittimetracked",
+    "resource": "time-tracking-legacy",
+    "action": "edittimetracked",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/task/{task_id}/time/{interval_id}",
@@ -1029,10 +1200,12 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ],
     "body": {
@@ -1044,6 +1217,8 @@
   },
   {
     "name": "get-access-token",
+    "resource": "authorization",
+    "action": "get-access-token",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/oauth/token",
@@ -1060,6 +1235,8 @@
   },
   {
     "name": "get-accessible-custom-fields",
+    "resource": "custom-field",
+    "action": "get-accessible-custom-fields",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/list/{list_id}/field",
@@ -1067,12 +1244,15 @@
     "auth": true,
     "query": [
       {
-        "name": "include_applied_objects"
+        "name": "include_applied_objects",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "get-authorized-teams",
+    "resource": "workspace",
+    "action": "list",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team",
@@ -1082,6 +1262,8 @@
   },
   {
     "name": "get-authorized-user",
+    "resource": "account",
+    "action": "me",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/user",
@@ -1091,6 +1273,8 @@
   },
   {
     "name": "get-bulk-tasks-timein-status",
+    "resource": "task",
+    "action": "get-bulk-tasks-timein-status",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/task/bulk_time_in_status/task_ids",
@@ -1099,18 +1283,23 @@
     "query": [
       {
         "name": "task_ids",
+        "type": "string",
         "required": true
       },
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ]
   },
   {
     "name": "get-chat-channel",
+    "resource": "chat",
+    "action": "get-chat-channel",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/chat/channels/{channel_id}",
@@ -1118,12 +1307,15 @@
     "auth": true,
     "query": [
       {
-        "name": "description_format"
+        "name": "description_format",
+        "type": "string"
       }
     ]
   },
   {
     "name": "get-chat-channel-followers",
+    "resource": "chat",
+    "action": "get-chat-channel-followers",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/chat/channels/{channel_id}/followers",
@@ -1131,15 +1323,19 @@
     "auth": true,
     "query": [
       {
-        "name": "cursor"
+        "name": "cursor",
+        "type": "string"
       },
       {
-        "name": "limit"
+        "name": "limit",
+        "type": "integer"
       }
     ]
   },
   {
     "name": "get-chat-channel-members",
+    "resource": "chat",
+    "action": "members",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/chat/channels/{channel_id}/members",
@@ -1147,15 +1343,19 @@
     "auth": true,
     "query": [
       {
-        "name": "cursor"
+        "name": "cursor",
+        "type": "string"
       },
       {
-        "name": "limit"
+        "name": "limit",
+        "type": "integer"
       }
     ]
   },
   {
     "name": "get-chat-channels",
+    "resource": "chat",
+    "action": "channels",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/chat/channels",
@@ -1163,30 +1363,39 @@
     "auth": true,
     "query": [
       {
-        "name": "description_format"
+        "name": "description_format",
+        "type": "string"
       },
       {
-        "name": "cursor"
+        "name": "cursor",
+        "type": "string"
       },
       {
-        "name": "limit"
+        "name": "limit",
+        "type": "integer"
       },
       {
-        "name": "is_follower"
+        "name": "is_follower",
+        "type": "boolean"
       },
       {
-        "name": "include_closed"
+        "name": "include_closed",
+        "type": "boolean"
       },
       {
-        "name": "with_message_since"
+        "name": "with_message_since",
+        "type": "number"
       },
       {
-        "name": "channel_types"
+        "name": "channel_types",
+        "type": "string"
       }
     ]
   },
   {
     "name": "get-chat-message-reactions",
+    "resource": "chat",
+    "action": "get-chat-message-reactions",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}/reactions",
@@ -1194,15 +1403,19 @@
     "auth": true,
     "query": [
       {
-        "name": "cursor"
+        "name": "cursor",
+        "type": "string"
       },
       {
-        "name": "limit"
+        "name": "limit",
+        "type": "integer"
       }
     ]
   },
   {
     "name": "get-chat-message-replies",
+    "resource": "chat",
+    "action": "replies",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}/replies",
@@ -1210,18 +1423,23 @@
     "auth": true,
     "query": [
       {
-        "name": "cursor"
+        "name": "cursor",
+        "type": "string"
       },
       {
-        "name": "limit"
+        "name": "limit",
+        "type": "integer"
       },
       {
-        "name": "content_format"
+        "name": "content_format",
+        "type": "string"
       }
     ]
   },
   {
     "name": "get-chat-message-tagged-users",
+    "resource": "chat",
+    "action": "get-chat-message-tagged-users",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}/tagged_users",
@@ -1229,15 +1447,19 @@
     "auth": true,
     "query": [
       {
-        "name": "cursor"
+        "name": "cursor",
+        "type": "string"
       },
       {
-        "name": "limit"
+        "name": "limit",
+        "type": "integer"
       }
     ]
   },
   {
     "name": "get-chat-messages",
+    "resource": "chat",
+    "action": "messages",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/chat/channels/{channel_id}/messages",
@@ -1245,18 +1467,23 @@
     "auth": true,
     "query": [
       {
-        "name": "cursor"
+        "name": "cursor",
+        "type": "string"
       },
       {
-        "name": "limit"
+        "name": "limit",
+        "type": "integer"
       },
       {
-        "name": "content_format"
+        "name": "content_format",
+        "type": "string"
       }
     ]
   },
   {
     "name": "get-chat-view-comments",
+    "resource": "comment",
+    "action": "get-chat-view-comments",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/view/{view_id}/comment",
@@ -1264,15 +1491,19 @@
     "auth": true,
     "query": [
       {
-        "name": "start"
+        "name": "start",
+        "type": "integer"
       },
       {
-        "name": "start_id"
+        "name": "start_id",
+        "type": "string"
       }
     ]
   },
   {
     "name": "get-custom-items",
+    "resource": "custom-task-type",
+    "action": "get-custom-items",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/custom_item",
@@ -1282,6 +1513,8 @@
   },
   {
     "name": "get-custom-roles",
+    "resource": "role",
+    "action": "get-custom-roles",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/customroles",
@@ -1289,12 +1522,15 @@
     "auth": true,
     "query": [
       {
-        "name": "include_members"
+        "name": "include_members",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "get-doc-page-listing-public",
+    "resource": "doc",
+    "action": "get-doc-page-listing-public",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/docs/{doc_id}/page_listing",
@@ -1302,12 +1538,15 @@
     "auth": true,
     "query": [
       {
-        "name": "max_page_depth"
+        "name": "max_page_depth",
+        "type": "number"
       }
     ]
   },
   {
     "name": "get-doc-pages-public",
+    "resource": "doc",
+    "action": "get-doc-pages-public",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/docs/{doc_id}/pages",
@@ -1315,15 +1554,19 @@
     "auth": true,
     "query": [
       {
-        "name": "max_page_depth"
+        "name": "max_page_depth",
+        "type": "number"
       },
       {
-        "name": "content_format"
+        "name": "content_format",
+        "type": "string"
       }
     ]
   },
   {
     "name": "get-doc-public",
+    "resource": "doc",
+    "action": "get",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/docs/{doc_id}",
@@ -1333,6 +1576,8 @@
   },
   {
     "name": "get-filtered-team-tasks",
+    "resource": "task",
+    "action": "search",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_Id}/task",
@@ -1340,86 +1585,103 @@
     "auth": true,
     "query": [
       {
-        "name": "page"
+        "name": "page",
+        "type": "integer"
       },
       {
-        "name": "order_by"
+        "name": "order_by",
+        "type": "string"
       },
       {
-        "name": "reverse"
+        "name": "reverse",
+        "type": "boolean"
       },
       {
-        "name": "subtasks"
+        "name": "subtasks",
+        "type": "boolean"
       },
       {
         "name": "space_ids[]",
-        "array": true
+        "type": "array"
       },
       {
         "name": "project_ids[]",
-        "array": true
+        "type": "array"
       },
       {
         "name": "list_ids[]",
-        "array": true
+        "type": "array"
       },
       {
         "name": "statuses[]",
-        "array": true
+        "type": "array"
       },
       {
-        "name": "include_closed"
+        "name": "include_closed",
+        "type": "boolean"
       },
       {
         "name": "assignees[]",
-        "array": true
+        "type": "array"
       },
       {
         "name": "tags[]",
-        "array": true
+        "type": "array"
       },
       {
-        "name": "due_date_gt"
+        "name": "due_date_gt",
+        "type": "integer"
       },
       {
-        "name": "due_date_lt"
+        "name": "due_date_lt",
+        "type": "integer"
       },
       {
-        "name": "date_created_gt"
+        "name": "date_created_gt",
+        "type": "integer"
       },
       {
-        "name": "date_created_lt"
+        "name": "date_created_lt",
+        "type": "integer"
       },
       {
-        "name": "date_updated_gt"
+        "name": "date_updated_gt",
+        "type": "integer"
       },
       {
-        "name": "date_updated_lt"
+        "name": "date_updated_lt",
+        "type": "integer"
       },
       {
-        "name": "date_done_gt"
+        "name": "date_done_gt",
+        "type": "integer"
       },
       {
-        "name": "date_done_lt"
+        "name": "date_done_lt",
+        "type": "integer"
       },
       {
         "name": "custom_fields",
-        "array": true
+        "type": "array"
       },
       {
-        "name": "parent"
+        "name": "parent",
+        "type": "string"
       },
       {
-        "name": "include_markdown_description"
+        "name": "include_markdown_description",
+        "type": "boolean"
       },
       {
         "name": "custom_items[]",
-        "array": true
+        "type": "array"
       }
     ]
   },
   {
     "name": "get-folder",
+    "resource": "folder",
+    "action": "get",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/folder/{folder_id}",
@@ -1427,12 +1689,15 @@
     "auth": true,
     "query": [
       {
-        "name": "include_subfolders"
+        "name": "include_subfolders",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "get-folder-available-fields",
+    "resource": "custom-field",
+    "action": "get-folder-available-fields",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/folder/{folder_id}/field",
@@ -1440,12 +1705,15 @@
     "auth": true,
     "query": [
       {
-        "name": "include_applied_objects"
+        "name": "include_applied_objects",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "get-folder-templates",
+    "resource": "template",
+    "action": "get-folder-templates",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/folder_template",
@@ -1455,6 +1723,8 @@
   },
   {
     "name": "get-folder-views",
+    "resource": "view",
+    "action": "get-folder-views",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/folder/{folder_id}/view",
@@ -1464,6 +1734,8 @@
   },
   {
     "name": "get-folderless-lists",
+    "resource": "list",
+    "action": "get-folderless-lists",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/space/{space_id}/list",
@@ -1471,12 +1743,15 @@
     "auth": true,
     "query": [
       {
-        "name": "archived"
+        "name": "archived",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "get-folders",
+    "resource": "folder",
+    "action": "list",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/space/{space_id}/folder",
@@ -1484,12 +1759,15 @@
     "auth": true,
     "query": [
       {
-        "name": "archived"
+        "name": "archived",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "get-goal",
+    "resource": "goal",
+    "action": "get",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/goal/{goal_id}",
@@ -1499,6 +1777,8 @@
   },
   {
     "name": "get-goals",
+    "resource": "goal",
+    "action": "list",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/goal",
@@ -1506,12 +1786,15 @@
     "auth": true,
     "query": [
       {
-        "name": "include_completed"
+        "name": "include_completed",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "get-guest",
+    "resource": "guest",
+    "action": "get",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/guest/{guest_id}",
@@ -1521,6 +1804,8 @@
   },
   {
     "name": "get-list",
+    "resource": "list",
+    "action": "get",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/list/{list_id}",
@@ -1530,6 +1815,8 @@
   },
   {
     "name": "get-list-comments",
+    "resource": "comment",
+    "action": "get-list-comments",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/list/{list_id}/comment",
@@ -1537,15 +1824,19 @@
     "auth": true,
     "query": [
       {
-        "name": "start"
+        "name": "start",
+        "type": "integer"
       },
       {
-        "name": "start_id"
+        "name": "start_id",
+        "type": "string"
       }
     ]
   },
   {
     "name": "get-list-members",
+    "resource": "member",
+    "action": "get-list-members",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/list/{list_id}/member",
@@ -1555,6 +1846,8 @@
   },
   {
     "name": "get-list-templates",
+    "resource": "template",
+    "action": "get-list-templates",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/list_template",
@@ -1564,6 +1857,8 @@
   },
   {
     "name": "get-list-views",
+    "resource": "view",
+    "action": "get-list-views",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/list/{list_id}/view",
@@ -1573,6 +1868,8 @@
   },
   {
     "name": "get-lists",
+    "resource": "list",
+    "action": "list",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/folder/{folder_id}/list",
@@ -1580,12 +1877,15 @@
     "auth": true,
     "query": [
       {
-        "name": "archived"
+        "name": "archived",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "get-page-public",
+    "resource": "doc",
+    "action": "get-page-public",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/docs/{doc_id}/pages/{page_id}",
@@ -1593,12 +1893,15 @@
     "auth": true,
     "query": [
       {
-        "name": "content_format"
+        "name": "content_format",
+        "type": "string"
       }
     ]
   },
   {
     "name": "get-parent-entity-attachments",
+    "resource": "attachment",
+    "action": "get-parent-entity-attachments",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/{entity_type}/{entity_id}/attachments",
@@ -1606,15 +1909,19 @@
     "auth": true,
     "query": [
       {
-        "name": "cursor"
+        "name": "cursor",
+        "type": "string"
       },
       {
-        "name": "limit"
+        "name": "limit",
+        "type": "integer"
       }
     ]
   },
   {
     "name": "get-space",
+    "resource": "space",
+    "action": "get",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/space/{space_id}",
@@ -1624,6 +1931,8 @@
   },
   {
     "name": "get-space-available-fields",
+    "resource": "custom-field",
+    "action": "get-space-available-fields",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/space/{space_id}/field",
@@ -1631,12 +1940,15 @@
     "auth": true,
     "query": [
       {
-        "name": "include_applied_objects"
+        "name": "include_applied_objects",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "get-space-tags",
+    "resource": "tag",
+    "action": "get-space-tags",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/space/{space_id}/tag",
@@ -1646,6 +1958,8 @@
   },
   {
     "name": "get-space-views",
+    "resource": "view",
+    "action": "get-space-views",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/space/{space_id}/view",
@@ -1655,6 +1969,8 @@
   },
   {
     "name": "get-spaces",
+    "resource": "space",
+    "action": "list",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/space",
@@ -1662,12 +1978,15 @@
     "auth": true,
     "query": [
       {
-        "name": "archived"
+        "name": "archived",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "get-subtypes",
+    "resource": "comment",
+    "action": "get-subtypes",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/comments/types/{comment_type}/subtypes",
@@ -1677,6 +1996,8 @@
   },
   {
     "name": "get-task",
+    "resource": "task",
+    "action": "get",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/task/{task_id}",
@@ -1684,25 +2005,31 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       },
       {
-        "name": "include_subtasks"
+        "name": "include_subtasks",
+        "type": "boolean"
       },
       {
-        "name": "include_markdown_description"
+        "name": "include_markdown_description",
+        "type": "boolean"
       },
       {
         "name": "custom_fields",
-        "array": true
+        "type": "array"
       }
     ]
   },
   {
     "name": "get-task-comments",
+    "resource": "comment",
+    "action": "get-task-comments",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/task/{task_id}/comment",
@@ -1710,21 +2037,27 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       },
       {
-        "name": "start"
+        "name": "start",
+        "type": "integer"
       },
       {
-        "name": "start_id"
+        "name": "start_id",
+        "type": "string"
       }
     ]
   },
   {
     "name": "get-task-members",
+    "resource": "member",
+    "action": "get-task-members",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/task/{task_id}/member",
@@ -1734,6 +2067,8 @@
   },
   {
     "name": "get-task-s-timein-status",
+    "resource": "task",
+    "action": "get-task-s-timein-status",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/task/{task_id}/time_in_status",
@@ -1741,15 +2076,19 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ]
   },
   {
     "name": "get-task-templates",
+    "resource": "template",
+    "action": "get-task-templates",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/taskTemplate",
@@ -1758,12 +2097,15 @@
     "query": [
       {
         "name": "page",
+        "type": "integer",
         "required": true
       }
     ]
   },
   {
     "name": "get-tasks",
+    "resource": "task",
+    "action": "list",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/list/{list_id}/task",
@@ -1771,85 +2113,107 @@
     "auth": true,
     "query": [
       {
-        "name": "archived"
+        "name": "archived",
+        "type": "boolean"
       },
       {
-        "name": "include_markdown_description"
+        "name": "include_markdown_description",
+        "type": "boolean"
       },
       {
-        "name": "page"
+        "name": "page",
+        "type": "integer"
       },
       {
-        "name": "order_by"
+        "name": "order_by",
+        "type": "string"
       },
       {
-        "name": "reverse"
+        "name": "reverse",
+        "type": "boolean"
       },
       {
-        "name": "subtasks"
+        "name": "subtasks",
+        "type": "boolean"
       },
       {
         "name": "statuses",
-        "array": true
+        "type": "array",
+        "brackets": true
       },
       {
-        "name": "include_closed"
+        "name": "include_closed",
+        "type": "boolean"
       },
       {
-        "name": "include_timl"
+        "name": "include_timl",
+        "type": "boolean"
       },
       {
         "name": "assignees",
-        "array": true
+        "type": "array",
+        "brackets": true
       },
       {
         "name": "watchers",
-        "array": true
+        "type": "array"
       },
       {
         "name": "tags",
-        "array": true
+        "type": "array",
+        "brackets": true
       },
       {
-        "name": "due_date_gt"
+        "name": "due_date_gt",
+        "type": "integer"
       },
       {
-        "name": "due_date_lt"
+        "name": "due_date_lt",
+        "type": "integer"
       },
       {
-        "name": "date_created_gt"
+        "name": "date_created_gt",
+        "type": "integer"
       },
       {
-        "name": "date_created_lt"
+        "name": "date_created_lt",
+        "type": "integer"
       },
       {
-        "name": "date_updated_gt"
+        "name": "date_updated_gt",
+        "type": "integer"
       },
       {
-        "name": "date_updated_lt"
+        "name": "date_updated_lt",
+        "type": "integer"
       },
       {
-        "name": "date_done_gt"
+        "name": "date_done_gt",
+        "type": "integer"
       },
       {
-        "name": "date_done_lt"
+        "name": "date_done_lt",
+        "type": "integer"
       },
       {
         "name": "custom_fields",
-        "array": true
+        "type": "array"
       },
       {
         "name": "custom_field",
-        "array": true
+        "type": "array"
       },
       {
         "name": "custom_items",
-        "array": true
+        "type": "array",
+        "brackets": true
       }
     ]
   },
   {
     "name": "get-team-available-fields",
+    "resource": "custom-field",
+    "action": "get-team-available-fields",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/field",
@@ -1857,12 +2221,15 @@
     "auth": true,
     "query": [
       {
-        "name": "include_applied_objects"
+        "name": "include_applied_objects",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "get-team-views",
+    "resource": "view",
+    "action": "get-team-views",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/view",
@@ -1872,6 +2239,8 @@
   },
   {
     "name": "get-teams1",
+    "resource": "user-group",
+    "action": "get-teams1",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/group",
@@ -1880,16 +2249,19 @@
     "query": [
       {
         "name": "team_id",
+        "type": "number",
         "required": true
       },
       {
         "name": "group_ids",
-        "array": true
+        "type": "array"
       }
     ]
   },
   {
     "name": "get-threaded-comments",
+    "resource": "comment",
+    "action": "get-threaded-comments",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/comment/{comment_id}/reply",
@@ -1899,6 +2271,8 @@
   },
   {
     "name": "get-user",
+    "resource": "user",
+    "action": "get",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/user/{user_id}",
@@ -1906,12 +2280,15 @@
     "auth": true,
     "query": [
       {
-        "name": "include_shared"
+        "name": "include_shared",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "get-view",
+    "resource": "view",
+    "action": "get",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/view/{view_id}",
@@ -1921,6 +2298,8 @@
   },
   {
     "name": "get-view-tasks",
+    "resource": "view",
+    "action": "get-view-tasks",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/view/{view_id}/task",
@@ -1929,12 +2308,15 @@
     "query": [
       {
         "name": "page",
+        "type": "integer",
         "required": true
       }
     ]
   },
   {
     "name": "get-webhooks",
+    "resource": "webhook",
+    "action": "list",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/webhook",
@@ -1944,6 +2326,8 @@
   },
   {
     "name": "get-workspaceplan",
+    "resource": "workspace",
+    "action": "get-workspaceplan",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/plan",
@@ -1953,6 +2337,8 @@
   },
   {
     "name": "get-workspaceseats",
+    "resource": "workspace",
+    "action": "get-workspaceseats",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/seats",
@@ -1962,6 +2348,8 @@
   },
   {
     "name": "getalltagsfromtimeentries",
+    "resource": "time-tracking",
+    "action": "getalltagsfromtimeentries",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{workspace_id}/time_entries/tags",
@@ -1971,6 +2359,8 @@
   },
   {
     "name": "getrunningtimeentry",
+    "resource": "time-tracking",
+    "action": "getrunningtimeentry",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{workspace_id}/time_entries/current",
@@ -1978,12 +2368,15 @@
     "auth": true,
     "query": [
       {
-        "name": "assignee"
+        "name": "assignee",
+        "type": "number"
       }
     ]
   },
   {
     "name": "getsingulartimeentry",
+    "resource": "time-tracking",
+    "action": "getsingulartimeentry",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{workspace_id}/time_entries/{timer_id}",
@@ -1991,21 +2384,27 @@
     "auth": true,
     "query": [
       {
-        "name": "include_task_tags"
+        "name": "include_task_tags",
+        "type": "boolean"
       },
       {
-        "name": "include_location_names"
+        "name": "include_location_names",
+        "type": "boolean"
       },
       {
-        "name": "include_approval_history"
+        "name": "include_approval_history",
+        "type": "boolean"
       },
       {
-        "name": "include_approval_details"
+        "name": "include_approval_details",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "gettimeentrieswithinadaterange",
+    "resource": "time-tracking",
+    "action": "gettimeentrieswithinadaterange",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{workspace_id}/time_entries",
@@ -2013,51 +2412,67 @@
     "auth": true,
     "query": [
       {
-        "name": "start_date"
+        "name": "start_date",
+        "type": "number"
       },
       {
-        "name": "end_date"
+        "name": "end_date",
+        "type": "number"
       },
       {
-        "name": "assignee"
+        "name": "assignee",
+        "type": "number"
       },
       {
-        "name": "include_task_tags"
+        "name": "include_task_tags",
+        "type": "boolean"
       },
       {
-        "name": "include_location_names"
+        "name": "include_location_names",
+        "type": "boolean"
       },
       {
-        "name": "include_approval_history"
+        "name": "include_approval_history",
+        "type": "boolean"
       },
       {
-        "name": "include_approval_details"
+        "name": "include_approval_details",
+        "type": "boolean"
       },
       {
-        "name": "space_id"
+        "name": "space_id",
+        "type": "number"
       },
       {
-        "name": "folder_id"
+        "name": "folder_id",
+        "type": "number"
       },
       {
-        "name": "list_id"
+        "name": "list_id",
+        "type": "number"
       },
       {
-        "name": "task_id"
+        "name": "task_id",
+        "type": "string"
       },
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       },
       {
-        "name": "is_billable"
+        "name": "is_billable",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "gettimeentryhistory",
+    "resource": "time-tracking",
+    "action": "gettimeentryhistory",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{workspace_id}/time_entries/{timer_id}/history",
@@ -2067,6 +2482,8 @@
   },
   {
     "name": "gettrackedtime",
+    "resource": "time-tracking-legacy",
+    "action": "gettrackedtime",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/task/{task_id}/time",
@@ -2074,15 +2491,19 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ]
   },
   {
     "name": "invite-guest-to-workspace",
+    "resource": "guest",
+    "action": "invite-guest-to-workspace",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/team/{team_id}/guest",
@@ -2098,6 +2519,8 @@
   },
   {
     "name": "invite-user-to-workspace",
+    "resource": "user",
+    "action": "invite-user-to-workspace",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/team/{team_id}/user",
@@ -2113,6 +2536,8 @@
   },
   {
     "name": "merge-tasks",
+    "resource": "task",
+    "action": "merge-tasks",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/task/{task_id}/merge",
@@ -2128,6 +2553,8 @@
   },
   {
     "name": "move-folder",
+    "resource": "folder",
+    "action": "move",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/folder/{folder_id}/position",
@@ -2143,6 +2570,8 @@
   },
   {
     "name": "move-task",
+    "resource": "task",
+    "action": "move",
     "version": "v3",
     "method": "PUT",
     "path": "/api/v3/workspaces/{workspace_id}/tasks/{task_id}/home_list/{list_id}",
@@ -2158,6 +2587,8 @@
   },
   {
     "name": "patch-chat-message",
+    "resource": "chat",
+    "action": "patch-chat-message",
     "version": "v3",
     "method": "PATCH",
     "path": "/api/v3/workspaces/{workspace_id}/chat/messages/{message_id}",
@@ -2173,6 +2604,8 @@
   },
   {
     "name": "post-entity-attachment",
+    "resource": "attachment",
+    "action": "post-entity-attachment",
     "version": "v3",
     "method": "POST",
     "path": "/api/v3/workspaces/{workspace_id}/{entity_type}/{entity_id}/attachments",
@@ -2188,6 +2621,8 @@
   },
   {
     "name": "public-patch-acl",
+    "resource": "acl",
+    "action": "public-patch-acl",
     "version": "v3",
     "method": "PATCH",
     "path": "/api/v3/workspaces/{workspace_id}/{object_type}/{object_id}/acls",
@@ -2203,6 +2638,8 @@
   },
   {
     "name": "query-audit-log",
+    "resource": "auditlog",
+    "action": "query-audit-log",
     "version": "v3",
     "method": "POST",
     "path": "/api/v3/workspaces/{workspace_id}/auditlogs",
@@ -2218,6 +2655,8 @@
   },
   {
     "name": "remove-custom-field-value",
+    "resource": "custom-field",
+    "action": "remove-custom-field-value",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/task/{task_id}/field/{field_id}",
@@ -2225,15 +2664,19 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ]
   },
   {
     "name": "remove-guest-from-folder",
+    "resource": "guest",
+    "action": "remove-guest-from-folder",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/folder/{folder_id}/guest/{guest_id}",
@@ -2241,12 +2684,15 @@
     "auth": true,
     "query": [
       {
-        "name": "include_shared"
+        "name": "include_shared",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "remove-guest-from-list",
+    "resource": "guest",
+    "action": "remove-guest-from-list",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/list/{list_id}/guest/{guest_id}",
@@ -2254,12 +2700,15 @@
     "auth": true,
     "query": [
       {
-        "name": "include_shared"
+        "name": "include_shared",
+        "type": "boolean"
       }
     ]
   },
   {
     "name": "remove-guest-from-task",
+    "resource": "guest",
+    "action": "remove-guest-from-task",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/task/{task_id}/guest/{guest_id}",
@@ -2267,18 +2716,23 @@
     "auth": true,
     "query": [
       {
-        "name": "include_shared"
+        "name": "include_shared",
+        "type": "boolean"
       },
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ]
   },
   {
     "name": "remove-guest-from-workspace",
+    "resource": "guest",
+    "action": "remove-guest-from-workspace",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/team/{team_id}/guest/{guest_id}",
@@ -2288,6 +2742,8 @@
   },
   {
     "name": "remove-tag-from-task",
+    "resource": "tag",
+    "action": "remove-tag-from-task",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/task/{task_id}/tag/{tag_name}",
@@ -2295,15 +2751,19 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ]
   },
   {
     "name": "remove-task-from-list",
+    "resource": "list",
+    "action": "remove-task-from-list",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/list/{list_id}/task/{task_id}",
@@ -2313,6 +2773,8 @@
   },
   {
     "name": "remove-user-from-workspace",
+    "resource": "user",
+    "action": "remove-user-from-workspace",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/team/{team_id}/user/{user_id}",
@@ -2322,6 +2784,8 @@
   },
   {
     "name": "removetagsfromtimeentries",
+    "resource": "time-tracking",
+    "action": "removetagsfromtimeentries",
     "version": "v2",
     "method": "DELETE",
     "path": "/api/v2/team/{workspace_id}/time_entries/tags",
@@ -2337,6 +2801,8 @@
   },
   {
     "name": "replace-time-estimates-by-user",
+    "resource": "task",
+    "action": "replace-time-estimates-by-user",
     "version": "v3",
     "method": "PUT",
     "path": "/api/v3/workspaces/{workspace_id}/tasks/{task_id}/time_estimates_by_user",
@@ -2352,6 +2818,8 @@
   },
   {
     "name": "search-docs-public",
+    "resource": "doc",
+    "action": "list",
     "version": "v3",
     "method": "GET",
     "path": "/api/v3/workspaces/{workspace_id}/docs",
@@ -2359,36 +2827,47 @@
     "auth": true,
     "query": [
       {
-        "name": "id"
+        "name": "id",
+        "type": "string"
       },
       {
-        "name": "creator"
+        "name": "creator",
+        "type": "number"
       },
       {
-        "name": "deleted"
+        "name": "deleted",
+        "type": "boolean"
       },
       {
-        "name": "archived"
+        "name": "archived",
+        "type": "boolean"
       },
       {
-        "name": "parent_id"
+        "name": "parent_id",
+        "type": "string"
       },
       {
-        "name": "parent_type"
+        "name": "parent_type",
+        "type": "string"
       },
       {
-        "name": "limit"
+        "name": "limit",
+        "type": "number"
       },
       {
-        "name": "cursor"
+        "name": "cursor",
+        "type": "string"
       },
       {
-        "name": "next_cursor"
+        "name": "next_cursor",
+        "type": "string"
       }
     ]
   },
   {
     "name": "set-custom-field-value",
+    "resource": "custom-field",
+    "action": "set-custom-field-value",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/task/{task_id}/field/{field_id}",
@@ -2396,10 +2875,12 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ],
     "body": {
@@ -2411,6 +2892,8 @@
   },
   {
     "name": "shared-hierarchy",
+    "resource": "shared-hierarchy",
+    "action": "shared-hierarchy",
     "version": "v2",
     "method": "GET",
     "path": "/api/v2/team/{team_id}/shared",
@@ -2420,6 +2903,8 @@
   },
   {
     "name": "startatime-entry",
+    "resource": "time-tracking",
+    "action": "startatime-entry",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/team/{workspace_id}/time_entries/start",
@@ -2427,10 +2912,12 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ],
     "body": {
@@ -2442,6 +2929,8 @@
   },
   {
     "name": "stopatime-entry",
+    "resource": "time-tracking",
+    "action": "stopatime-entry",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/team/{workspace_id}/time_entries/stop",
@@ -2451,6 +2940,8 @@
   },
   {
     "name": "tracktime",
+    "resource": "time-tracking-legacy",
+    "action": "tracktime",
     "version": "v2",
     "method": "POST",
     "path": "/api/v2/task/{task_id}/time",
@@ -2458,10 +2949,12 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ],
     "body": {
@@ -2473,6 +2966,8 @@
   },
   {
     "name": "update-chat-channel",
+    "resource": "chat",
+    "action": "update-chat-channel",
     "version": "v3",
     "method": "PATCH",
     "path": "/api/v3/workspaces/{workspace_id}/chat/channels/{channel_id}",
@@ -2488,6 +2983,8 @@
   },
   {
     "name": "update-comment",
+    "resource": "comment",
+    "action": "update",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/comment/{comment_id}",
@@ -2503,6 +3000,8 @@
   },
   {
     "name": "update-folder",
+    "resource": "folder",
+    "action": "update",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/folder/{folder_id}",
@@ -2518,6 +3017,8 @@
   },
   {
     "name": "update-goal",
+    "resource": "goal",
+    "action": "update",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/goal/{goal_id}",
@@ -2533,6 +3034,8 @@
   },
   {
     "name": "update-list",
+    "resource": "list",
+    "action": "update",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/list/{list_id}",
@@ -2548,6 +3051,8 @@
   },
   {
     "name": "update-space",
+    "resource": "space",
+    "action": "update",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/space/{space_id}",
@@ -2563,6 +3068,8 @@
   },
   {
     "name": "update-task",
+    "resource": "task",
+    "action": "update",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/task/{task_id}",
@@ -2570,10 +3077,12 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ],
     "body": {
@@ -2585,6 +3094,8 @@
   },
   {
     "name": "update-team",
+    "resource": "user-group",
+    "action": "update-team",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/group/{group_id}",
@@ -2600,6 +3111,8 @@
   },
   {
     "name": "update-time-estimates-by-user",
+    "resource": "task",
+    "action": "update-time-estimates-by-user",
     "version": "v3",
     "method": "PATCH",
     "path": "/api/v3/workspaces/{workspace_id}/tasks/{task_id}/time_estimates_by_user",
@@ -2615,6 +3128,8 @@
   },
   {
     "name": "update-view",
+    "resource": "view",
+    "action": "update",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/view/{view_id}",
@@ -2630,6 +3145,8 @@
   },
   {
     "name": "update-webhook",
+    "resource": "webhook",
+    "action": "update",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/webhook/{webhook_id}",
@@ -2645,6 +3162,8 @@
   },
   {
     "name": "updateatime-entry",
+    "resource": "time-tracking",
+    "action": "updateatime-entry",
     "version": "v2",
     "method": "PUT",
     "path": "/api/v2/team/{workspace_id}/time_entries/{timer_id}",
@@ -2652,10 +3171,12 @@
     "auth": true,
     "query": [
       {
-        "name": "custom_task_ids"
+        "name": "custom_task_ids",
+        "type": "boolean"
       },
       {
-        "name": "team_id"
+        "name": "team_id",
+        "type": "number"
       }
     ],
     "body": {

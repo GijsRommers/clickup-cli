@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version: '1.4.2'
+      - name: Test release source
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+          npm test
+      - name: Build and verify binaries
+        run: |
+          mkdir -p dist
+          for target in linux-x64 linux-arm64 darwin-x64 darwin-arm64 windows-x64; do
+            asset="clickup-$target"
+            if [ "$target" = windows-x64 ]; then asset="$asset.exe"; fi
+            bun build src/index.mjs --compile --target="bun-$target" \
+              --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile "dist/$asset"
+            test -s "dist/$asset"
+          done
+          test "$(dist/clickup-linux-x64 --version)" = "clickup ${GITHUB_REF_NAME#v}"
+          dist/clickup-linux-x64 chat send --help
+          cd dist
+          sha256sum clickup-* > SHA256SUMS
+      - name: Publish binaries and installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/clickup-* dist/SHA256SUMS install.sh --verify-tag --generate-notes

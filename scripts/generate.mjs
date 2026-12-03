@@ -6,6 +6,33 @@ const specs = {
   v3: 'https://developer.clickup.com/openapi/ClickUp_PUBLIC_API_V3.yaml',
 };
 
+const aliases = {
+  'get-authorized-user': ['account', 'me'],
+  'get-authorized-teams': ['workspace', 'list'],
+  'get-filtered-team-tasks': ['task', 'search'],
+  'get-chat-channels': ['chat', 'channels'],
+  'get-chat-messages': ['chat', 'messages'],
+  'get-chat-message-replies': ['chat', 'replies'],
+  'get-chat-channel-members': ['chat', 'members'],
+  'create-chat-message': ['chat', 'send'],
+  'create-direct-message-chat-channel': ['chat', 'dm'],
+  'create-reply-message': ['chat', 'reply'],
+  'search-docs-public': ['doc', 'list'],
+  'create-doc-public': ['doc', 'create'],
+  'get-doc-public': ['doc', 'get'],
+};
+
+function commandGroup(name, operation) {
+  if (aliases[name]) return aliases[name];
+  const tag = operation.tags?.[0] ?? 'api';
+  const group = tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')
+    .replace(/(?<!s)s$/, '');
+  const [verb, ...parts] = name.split('-');
+  if (parts.join('-') === group) return [group, verb];
+  if (verb === 'get' && parts.join('-') === `${group}s`) return [group, 'list'];
+  return [group, name];
+}
+
 // v2 points some schemas into paths. Move those targets into components.schemas
 // so Forge can resolve them, sharing one component per target.
 function movePathRefs(spec) {
@@ -71,11 +98,14 @@ async function generateVersion(version, url) {
     const parameters = new Map([...(pathItem.parameters ?? []), ...(operation.parameters ?? [])]
       .map(parameter => [`${parameter.in}:${parameter.name}`, parameter]));
     const query = [...parameters.values()].filter(parameter => parameter.in === 'query')
-      .map(({ name, required, schema }) => ({
-        name, ...(required ? { required } : {}), ...(schema?.type === 'array' ? { array: true } : {}),
+      .map(({ name, required, schema, description }) => ({
+        name, type: schema?.type ?? spec.components?.schemas?.[schema?.$ref?.split('/').at(-1)]?.type ?? 'string',
+        ...(required ? { required } : {}), ...(description?.includes(`${name}[]=`) ? { brackets: true } : {}),
       }));
+    const operationName = [...group, name].join('-');
+    const [resource, action] = commandGroup(operationName, operation);
     return {
-      name: [...group, name].join('-'), version, method,
+      name: operationName, resource, action, version, method,
       path: version === 'v2' ? `/api${path}` : path,
       summary: operation.summary,
       auth: (operation.security ?? spec.security ?? []).length > 0,
@@ -90,10 +120,14 @@ async function generateVersion(version, url) {
 
 const commands = (await Promise.all(Object.entries(specs).map(([version, url]) => generateVersion(version, url)))).flat();
 const names = new Set();
+const aliasesByResource = new Set();
 for (const command of commands) {
   const key = `${command.version}:${command.name}`;
   if (names.has(key)) throw new Error(`Duplicate Forge command ${key}`);
   names.add(key);
+  const alias = `${command.resource} ${command.action}`;
+  if (aliasesByResource.has(alias)) throw new Error(`Duplicate grouped command ${alias}`);
+  aliasesByResource.add(alias);
 }
 commands.sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version));
 await writeFile(new URL('../src/commands.json', import.meta.url), `${JSON.stringify(commands, null, 2)}\n`);

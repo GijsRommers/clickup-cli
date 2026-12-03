@@ -1,6 +1,6 @@
 {
   "name": "clickup-cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A command-line client generated from ClickUp's public API specs using Cloudflare Forge",
   "private": true,
   "type": "module",
@@ -13,7 +13,7 @@
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "test": "node --test",
-    "build": "bun build src/index.mjs --compile --outfile dist/clickup"
+    "build": "bun build src/index.mjs --compile --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile dist/clickup"
   },
   "devDependencies": {
     "@cloudflare/forge": "0.4.0"
